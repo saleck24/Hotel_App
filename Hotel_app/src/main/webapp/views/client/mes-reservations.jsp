@@ -101,7 +101,45 @@ th {
 .user-name {
     font-weight: bold;
     color: #2c3e50;
-}  	
+}  
+
+/* Styles modal */
+.modal {
+    display: none; /* caché par défaut */
+    position: fixed;
+    z-index: 1000; /* au-dessus de tout */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* fond semi-transparent */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; /* centrer verticalement et horizontalement */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 400px;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Bouton de fermeture */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}	
 </style>
 </head>
 <div class="top-left user-box">
@@ -280,6 +318,13 @@ function openFeedbackModal(reservationId) {
 
 function closeFeedbackModal() {
     document.getElementById("feedbackModal").style.display = "none";
+}
+//fermer la modal si on clique en dehors
+window.onclick = function(event) {
+    var modal = document.getElementById("feedbackModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
 }
 </script>
 </body>

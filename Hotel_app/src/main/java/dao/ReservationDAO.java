@@ -38,7 +38,7 @@ public class ReservationDAO {
     public List<Reservation> findByUser(int userId) {
         List<Reservation> list = new ArrayList<>();
 
-        String sql = "SELECT r.*, c.numero AS chambreNumero, c.type AS chambreType, c.prix AS prix " + 
+        String sql = "SELECT r.*, c.numero AS chambreNumero, c.type AS chambreType, c.prix AS prix, " + 
         			" EXISTS ( SELECT 1 FROM feedback f WHERE f.reservation_id = r.id) AS hasFeedback "
         			+ "FROM reservations r " +
 	                "JOIN chambres c ON r.chambre_id = c.id " +
@@ -221,6 +221,50 @@ public class ReservationDAO {
         return r;
     }
 
+    // Méthode pour récupérer toutes les réservations d'une chambre
+    public List<Reservation> findByChambre(int chambreId) {
+        List<Reservation> reservations = new ArrayList<>();
+        String sql = "SELECT r.id, r.chambre_numero, r.chambre_type, r.date_debut, r.date_fin, r.total, r.statut, r.has_feedback " +
+                     "FROM reservations r WHERE r.chambre_id = ?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, chambreId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Reservation r = new Reservation();
+                r.setId(rs.getInt("id"));
+                r.setChambreNumero(rs.getString("chambre_numero"));
+                r.setChambreType(rs.getString("chambre_type"));
+                r.setDateDebut(rs.getDate("date_debut"));
+                r.setDateFin(rs.getDate("date_fin"));
+                r.setTotal(rs.getDouble("total"));
+                r.setStatut(rs.getString("statut"));
+                r.setHasFeedback(rs.getBoolean("has_feedback"));
+                reservations.add(r);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return reservations;
+    }
+    
+    public void setHasFeedback(int reservationId, boolean hasFeedback) {
+        String sql = "UPDATE reservations SET has_feedback = ? WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setBoolean(1, hasFeedback);
+            stmt.setInt(2, reservationId);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
 
 }
+
