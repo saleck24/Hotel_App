@@ -57,6 +57,7 @@ public class ReservationDAO {
                 r.setChambreId(rs.getInt("chambre_id"));
                 r.setDateDebut(rs.getDate("date_debut"));
                 r.setDateFin(rs.getDate("date_fin"));
+                r.setTotal(rs.getDouble("total"));
                 r.setStatut(rs.getString("statut"));
                 r.setChambreNumero(rs.getString("chambreNumero"));
                 r.setChambreType(rs.getString("chambreType"));

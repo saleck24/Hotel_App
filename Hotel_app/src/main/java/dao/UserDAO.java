@@ -43,7 +43,7 @@ public class UserDAO {
 
             stmt.setString(1, user.getNom());
             stmt.setString(2, user.getEmail());
-            stmt.setString(3, hashedPassword); // pour l'instant mot de passe en clair
+            stmt.setString(3, hashedPassword);
             stmt.setString(4, user.getRole());
 
             int rows = stmt.executeUpdate();

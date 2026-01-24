@@ -449,7 +449,6 @@ tr:hover {
 </div>
 
 <!-- Chat Admin -->
-<!-- Chat Admin -->
 <div id="chatContainer" class="minimized">
 
     <div class="chat-header">
