@@ -139,7 +139,14 @@ th {
 .close:focus {
     color: black;
     text-decoration: none;
-}	
+}
+.no-reservation {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 16px;
+    color: #555;
+}
+	
 </style>
 </head>
 <div class="top-left user-box">
@@ -160,6 +167,12 @@ th {
 
 <h2 class="title">Mes Réservations</h2>
 
+<div class="table-header">
+	    <a href="${pageContext.request.contextPath}/client/chambres" class="btn btn-back">
+	        ← Retour aux chambres
+	    </a>
+</div>
+
  <script>
         function confirmerAnnulation() {
             return confirm("Voulez-vous annuler la réservation ?");
@@ -167,16 +180,11 @@ th {
   </script>
 
 <c:if test="${empty reservations}">
-    <p>Vous n'avez aucune réservation pour le moment.</p>
+    <p class="no-reservation">Vous n'avez aucune réservation pour le moment.</p>
 </c:if>
 
 <c:if test="${not empty reservations}">
 
-	<div class="table-header">
-	    <a href="${pageContext.request.contextPath}/client/chambres" class="btn btn-back">
-	        ← Retour aux chambres
-	    </a>
-	</div>
 	
 	<div class="table-container">
 	
