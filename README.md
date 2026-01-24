@@ -85,4 +85,3 @@ Hotel_App/
 
 Chat en temps réel avec les clients via WebSocket.
 Sélection du client depuis un menu déroulant.
-Historique des messages conservé après déconnexion ou actualisation.
